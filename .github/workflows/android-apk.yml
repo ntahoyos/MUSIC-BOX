@@ -58,6 +58,8 @@ jobs:
             zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
           python -m pip install --upgrade pip
           python -m pip install buildozer "Cython==0.29.37"
+          printf "pip<26\n" > "$RUNNER_TEMP/pip-constraints.txt"
+          echo "PIP_CONSTRAINT=$RUNNER_TEMP/pip-constraints.txt" >> "$GITHUB_ENV"
           python - <<'PY'
           from pathlib import Path
           import buildozer.targets.android as android
