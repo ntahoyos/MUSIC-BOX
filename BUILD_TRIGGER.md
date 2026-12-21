@@ -1,0 +1,1 @@
+Build workflow trigger. Source archive is downloaded directly because this repository uses Git SHA-256 object format, which the standard checkout action currently cannot fetch.
