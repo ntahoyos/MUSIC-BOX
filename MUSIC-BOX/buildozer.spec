@@ -4,7 +4,6 @@ package.name = musicbox
 package.domain = com.musicbox.app
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json,txt,md
-services = music:background/music_service.py:foreground:sticky:foregroundServiceType=mediaPlayback
 version = 2.5.1
 requirements = python3,kivy,plyer
 orientation = portrait
