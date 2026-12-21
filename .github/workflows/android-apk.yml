@@ -11,23 +11,25 @@ permissions:
 jobs:
   tests:
     name: Python checks
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: MUSIC-BOX
+    runs-on: ubuntu-22.04
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download source archive (avoid incompatible Git SHA-256 checkout)
+        run: |
+          curl -fL --retry 3 "https://codeload.github.com/ntahoyos/MUSIC-BOX/zip/refs/heads/main" -o "$RUNNER_TEMP/music-box.zip"
+          mkdir -p "$RUNNER_TEMP/source"
+          unzip -q "$RUNNER_TEMP/music-box.zip" -d "$RUNNER_TEMP/source"
+          mkdir -p "$GITHUB_WORKSPACE/MUSIC-BOX"
+          cp -a "$RUNNER_TEMP/source"/MUSIC-BOX-*/MUSIC-BOX/. "$GITHUB_WORKSPACE/MUSIC-BOX/"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Check syntax
+        working-directory: MUSIC-BOX
         run: |
           python -m py_compile main.py background/background_service.py musicbox/lyrics.py musicbox/tags.py musicbox/theme.py
       - name: Run project tests
+        working-directory: MUSIC-BOX
         run: |
           python tests/smoke_test.py
           python tests/lyrics_test.py
@@ -35,16 +37,16 @@ jobs:
 
   android:
     name: Build Android APK
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     needs: tests
-    defaults:
-      run:
-        working-directory: MUSIC-BOX
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download source archive (avoid incompatible Git SHA-256 checkout)
+        run: |
+          curl -fL --retry 3 "https://codeload.github.com/ntahoyos/MUSIC-BOX/zip/refs/heads/main" -o "$RUNNER_TEMP/music-box.zip"
+          mkdir -p "$RUNNER_TEMP/source"
+          unzip -q "$RUNNER_TEMP/music-box.zip" -d "$RUNNER_TEMP/source"
+          mkdir -p "$GITHUB_WORKSPACE/MUSIC-BOX"
+          cp -a "$RUNNER_TEMP/source"/MUSIC-BOX-*/MUSIC-BOX/. "$GITHUB_WORKSPACE/MUSIC-BOX/"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -57,6 +59,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install buildozer "Cython==0.29.37"
       - name: Build debug APK
+        working-directory: MUSIC-BOX
         run: buildozer android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
