@@ -58,6 +58,18 @@ jobs:
             zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
           python -m pip install --upgrade pip
           python -m pip install buildozer "Cython==0.29.37"
+          python - <<'PY'
+          from pathlib import Path
+          import buildozer.targets.android as android
+          path = Path(android.__file__)
+          source = path.read_text()
+          old = "build_tools_versions.append(parse(version))"
+          new = 'if not any(tag in version.lower() for tag in ("rc", "alpha", "beta")):\\n                build_tools_versions.append(parse(version))'
+          if old not in source:
+              raise SystemExit("Could not locate Buildozer build-tools version selector")
+          path.write_text(source.replace(old, new, 1))
+          print("Patched Buildozer to ignore Android preview build-tools")
+          PY
       - name: Build debug APK
         working-directory: MUSIC-BOX
         run: buildozer android debug
