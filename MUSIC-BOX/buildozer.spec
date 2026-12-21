@@ -5,7 +5,7 @@ package.domain = com.musicbox.app
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json,txt,md
 version = 2.5.1
-requirements = python3,kivy,plyer
+requirements = python3==3.13.9,hostpython3==3.13.9,kivy,plyer
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET,READ_MEDIA_AUDIO,READ_MEDIA_IMAGES,READ_EXTERNAL_STORAGE,CAMERA, FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, WAKE_LOCK
